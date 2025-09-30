@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Site Access</title>
+</head>
+<body>
+    <h1>Testing Site Access</h1>
+    <div id="result"></div>
+
+    <script>
+        const url = 'https://fuel-flow-1erquk1gk-rahmivinnns-projects.vercel.app';
+        
+        fetch(url)
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('result').innerHTML = `Site is accessible! Status: ${response.status}`;
+                } else {
+                    document.getElementById('result').innerHTML = `Site returned error: ${response.status}`;
+                }
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML = `Error accessing site: ${error.message}`;
+            });
+    </script>
+</body>
+</html>
